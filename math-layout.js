@@ -1,0 +1,3 @@
+// Recognize KaTeX's aligned layout without treating arbitrary matrices as equations.
+export function isCasesTable(node){return node.localName==='mtable'&&node.getAttribute('columnalign')==='left left'&&node.getAttribute('rowspacing')==='0.36em'&&node.previousElementSibling?.textContent==='{'&&[...node.children].every(row=>row.children.length===2);}
+export function isAlignedTable(node){return node.localName==='mtable'&&node.getAttribute('rowspacing')==='0.25em'&&/^(right left)( right left)*$/.test(node.getAttribute('columnalign')||'')&&[...node.children].every(row=>row.children.length===(node.getAttribute('columnalign').split(' ').length));}
