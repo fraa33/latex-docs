@@ -42,8 +42,8 @@ Il salvataggio degli appunti e del tema avviene localmente nel browser. Non occo
 - docs-clipboard.js: generazione del formato matematico per Docs.
 - docx-export.js: esportazione Word opzionale.
 - app.js, index.html e style.css: interfaccia italiana, anteprima e tema.
-- tests.test.js, export.test.js e docs-clipboard.test.js: 34 test automatici, tutti superati.
+- tests.test.js, export.test.js e docs-clipboard.test.js: suite di test automatici; il conteggio effettivo è riportato da `npm test`.
 - browser-test.js: test isolati della copia Unicode e download Word.
 
-npm test esegue le 34 verifiche automatiche; npm run build genera dist. Compilazione riuscita. I test automatici controllano anche gli indici delle strutture nel formato interno, la conservazione del testo misto, gli errori e l’assenza di identificativi/account/token nel payload. Le verifiche Google Docs sono state eseguite nel browser autenticato separatamente e non accedono ai file del tuo account tramite gli script di test locali.
+`npm test` esegue le verifiche automatiche; `npm run build` genera `dist`. Controlla l'esito di entrambi i comandi dopo ogni modifica. I test automatici controllano anche gli indici delle strutture nel formato interno, la conservazione del testo misto, gli errori e l’assenza di identificativi/account/token nel payload. Le verifiche Google Docs sono state eseguite nel browser autenticato separatamente e non accedono ai file del tuo account tramite gli script di test locali.
 
