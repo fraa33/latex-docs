@@ -4,7 +4,7 @@ Supportato anche `\begin{aligned} … \end{aligned}`: anteprima con allineamento
 
 ## Nuove strutture (8 ottobre 2026)
 
-Supportati `\binom`, `\dbinom`, `\tbinom` e percentuali scritte come `%` o `\%`. Verificata la copia reale in Google Docs di un binomiale con percentuale e delle due formule di algebra relazionale fornite dall’utente. Per `\substack`, la copia diretta conserva le condizioni in un pedice unico separandole con `;` e mostra un avviso esplicito. Anteprima e DOCX conservano le righe sovrapposte; il DOCX usa `m:eqArr`. L’importazione di tale struttura DOCX in Docs non è stata verificata. I test automatici sono ora 34.
+Supportati `\binom`, `\dbinom`, `\tbinom` e percentuali scritte come `%` o `\%`. Verificata la copia reale in Google Docs di un binomiale con percentuale e delle due formule di algebra relazionale fornite dall’utente. Per `\substack`, la copia diretta conserva le condizioni in un pedice unico separandole con `;` e mostra un avviso esplicito. Anteprima e DOCX conservano le righe sovrapposte; il DOCX usa `m:eqArr`. L’importazione di tale struttura DOCX in Docs non è stata verificata. Al momento di questo aggiornamento (8 ottobre 2026), i test automatici erano 34.
 
 ## Copia diretta delle equazioni
 
