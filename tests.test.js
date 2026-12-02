@@ -23,3 +23,19 @@ test('Formule adiacenti e testo ai confini',()=>{
   ]);
   assert.equal(convert(input,doc),'Prima xy dopo');
 });
+
+test('Delimitatori dopo sequenze pari e dispari di backslash',()=>{
+  const paired=String.raw`Prima \\$x$ dopo`;
+  assert.deepEqual(segments(paired),[
+    {type:'text',value:String.raw`Prima \\`},
+    {type:'math',value:'x',display:false},
+    {type:'text',value:' dopo'}
+  ]);
+  assert.deepEqual(segments(String.raw`Prima \$5 dopo`),[{type:'text',value:String.raw`Prima \$5 dopo`}]);
+  const display=String.raw`$$x\\$$ fine`;
+  assert.deepEqual(segments(display),[
+    {type:'math',value:String.raw`x\\`,display:true},
+    {type:'text',value:' fine'}
+  ]);
+  assert.deepEqual(segments(String.raw`$x\$y$`),[{type:'math',value:String.raw`x\$y`,display:false}]);
+});

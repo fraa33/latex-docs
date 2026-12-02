@@ -1,14 +1,16 @@
 import katex from 'katex';
 import {isAlignedTable} from './math-layout.js';
 export function normalizeMath(source){let result='',slashes=0;for(const char of source){if(char==='%'&&slashes%2===0)result+='\\';result+=char;slashes=char==='\\'?slashes+1:0;}return result;}
+// An odd run of preceding backslashes escapes a delimiter; an even run does not.
+function isEscaped(input,index){let count=0;while(index>0&&input[--index]==='\\')count++;return count%2===1;}
 export function segments(input) {
  const out=[]; let pos=0, start=0;
  const tokens=[['$$','$$',true],['\\[','\\]',true],['\\(','\\)',false],['$','$',false]];
  while(pos<input.length){
-  const token=tokens.find(([o])=>input.startsWith(o,pos) && (pos===0||input[pos-1]!=='\\'));
+  const token=tokens.find(([o])=>input.startsWith(o,pos) && !isEscaped(input,pos));
   if(!token){pos++;continue;}
   const [open,close,display]=token; let end=pos+open.length;
-  while((end=input.indexOf(close,end))!==-1 && input[end-1]==='\\')end+=close.length;
+  while((end=input.indexOf(close,end))!==-1 && isEscaped(input,end))end+=close.length;
   if(end===-1){pos+=open.length;continue;}
   const body=input.slice(pos+open.length,end);
   if(open==='$' && (!body.trim()||/^\s*\d[\d.,\s]*$/.test(body)||body.includes('\n'))){pos++;continue;}
