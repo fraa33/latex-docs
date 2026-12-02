@@ -7,3 +7,19 @@ test('Testo ordinario conservato',()=>{for(const s of ['Prezzo $5 e $10','file_n
 test('Formule senza delimitatori',()=>{for(const f of [String.raw`\frac{a}{b}`,'x^2','x_i',String.raw`\sqrt{x}`,String.raw`P(A^c)`,String.raw`\mathbb{R}`])assert.equal(segments(f)[0].type,'math');});
 test('LaTeX invalido segnalato',()=>{assert.throws(()=>convert(String.raw`\[\frac{a}{\]`,doc));});
 test('Simboli Unicode',()=>assert.equal(convert(String.raw`\alpha+\beta+\lambda+\mu+\sigma+\infty+\leq+\geq+\neq+\mid+\times+\rightarrow`,doc),'α+β+λ+μ+σ+∞+≤+≥+≠+∣+×+→'));
+
+test('Input vuoto e spazi conservati',()=>{
+  assert.deepEqual(segments(''),[]);
+  assert.equal(convert('',doc),'');
+  assert.equal(convert('  \n  ',doc),'  \n  ');
+});
+test('Formule adiacenti e testo ai confini',()=>{
+  const input=String.raw`Prima \(x\)\[y\] dopo`;
+  assert.deepEqual(segments(input),[
+    {type:'text',value:'Prima '},
+    {type:'math',value:'x',display:false},
+    {type:'math',value:'y',display:true},
+    {type:'text',value:' dopo'}
+  ]);
+  assert.equal(convert(input,doc),'Prima xy dopo');
+});
